@@ -18,7 +18,7 @@ export default function LoginScreen({ navigation }) {
     }
 
     // Validación de Administrador (hardcodeado como solicitaste)
-    if (username.toLowerCase() === 'admin' && password === 'admin1234') {
+    if (username.trim().toLowerCase() === 'admin' && password.trim() === 'admin1234') {
       // Navegamos al panel de administrador
       navigation.navigate('AdminDashboard');
       return;

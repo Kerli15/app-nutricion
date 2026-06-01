@@ -6,7 +6,7 @@ import { PieChart } from 'react-native-gifted-charts';
 import { LinearGradient } from 'expo-linear-gradient';
 
 export default function DashboardScreen({ navigation }) {
-  const { userProfile } = nutricionStore();
+  const { userProfile, agua } = nutricionStore();
 
   const caloriasConsumidas = 1250;
   const caloriasMeta = 2000;
@@ -86,7 +86,7 @@ export default function DashboardScreen({ navigation }) {
         <View style={styles.smallCard}>
           <Droplet color="#3498DB" size={28} />
           <Text style={styles.smallCardTitle}>Agua</Text>
-          <Text style={styles.smallCardValue}>1.5 L</Text>
+          <Text style={styles.smallCardValue}>{agua ? (agua.vasosTomados * 0.25) : 0} L</Text>
         </View>
       </View>
 

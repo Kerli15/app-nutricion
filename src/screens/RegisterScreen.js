@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, ScrollView, KeyboardAvoidingView, Platform, ImageBackground } from 'react-native';
 import { User, Lock, Calendar, AtSign, ArrowLeft } from 'lucide-react-native';
+import { nutricionStore } from '../store/nutricionStore';
 
 export default function RegisterScreen({ navigation }) {
   // Estados para capturar los datos del formulario
@@ -52,9 +53,10 @@ export default function RegisterScreen({ navigation }) {
   const handleRegister = () => {
     // Si la validación es exitosa, registramos al usuario
     if (validarFormulario()) {
-      // Aquí a futuro se guardará en la base de datos
+      // Guardamos en el almacenamiento local global sin usar hooks
+      nutricionStore.getState().addRegisteredUser({ nombre, apellido, edad, username, password });
       
-      // Enviamos al usuario a la pantalla principal, y específicamente a rellenar su perfil.
+      // Enviamos al usuario a la pantalla principal
       navigation.replace('MainTabs', { screen: 'Perfil' });
     }
   };
