@@ -77,7 +77,7 @@ export default function ProfileScreen({ navigation }) {
           </Text>
         </View>
 
-        {/* 3. Datos Físicos (Rediseñado) */}
+        {/* 3. Datos Físicos */}
         <View style={styles.card}>
           <View style={styles.cardHeader}>
             <User color="#588157" size={22} />
@@ -101,7 +101,7 @@ export default function ProfileScreen({ navigation }) {
           </View>
         </View>
 
-        {/* 4. Restricciones (Rediseñado) */}
+        {/* 4. Restriccion */}
         <View style={styles.card}>
           <View style={styles.cardHeader}>
             <ShieldAlert color="#E74C3C" size={22} />

@@ -5,15 +5,17 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Home, Sparkles, User, Settings, X, LogOut, Moon, Edit, HelpCircle } from 'lucide-react-native';
 
-// --- NUEVAS PANTALLAS DE AUTENTICACIÓN ---
+
 import LoginScreen from './src/screens/LoginScreen';
 import RegisterScreen from './src/screens/RegisterScreen';
 import AdminScreen from './src/screens/AdminScreen';
 
-// --- TUS PANTALLAS ACTUALES ---
+
 import DashboardScreen from './src/screens/DashboardScreen';
 import ProfileScreen from './src/screens/ProfileScreen';
 import RecipeAIScreen from './src/screens/RecipeAIScreen';
+import Asesoria from './src/screens/Asesoria';
+import { nutricionStore } from './src/store/nutricionStore';
 
 // Enrutadores
 const Tab = createBottomTabNavigator();
@@ -32,7 +34,7 @@ function HeaderLogo() {
   );
 }
 
-// 1. EL NAVEGADOR DE PESTAÑAS (La App Principal una vez dentro)
+// NAVEGADOR DE PESTAÑAS
 function MainTabs() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const navigation = useNavigation();
@@ -83,9 +85,14 @@ function MainTabs() {
           component={ProfileScreen} 
           options={{ tabBarIcon: ({ color, size }) => <User color={color} size={size} /> }}
         />
+        <Tab.Screen 
+          name="Asesoria" 
+          component={Asesoria} 
+          options={{ tabBarIcon: ({ color, size }) => <User color={color} size={size} /> }}
+        />
       </Tab.Navigator>
 
-      {/* --- MENÚ LATERAL DE CONFIGURACIÓN (DRAWER SIMULADO) --- */}
+      {/* MENÚ LATERAL DE CONFIGURACIÓN (DRAWER SIMULADO) --- */}
       <Modal
         visible={isDrawerOpen}
         transparent={true}
@@ -126,6 +133,7 @@ function MainTabs() {
               style={styles.logoutDrawerButton}
               onPress={() => {
                 setIsDrawerOpen(false);
+                nutricionStore.getState().resetSession();
                 navigation.replace('Login'); // Cierra sesión enviando al Login
               }}
             >
@@ -139,7 +147,7 @@ function MainTabs() {
   );
 }
 
-// 2. EL NAVEGADOR EN PILA (Controla el flujo de Autenticación)
+// NAVEGADOR
 export default function App() {
   return (
     <NavigationContainer>
@@ -156,18 +164,18 @@ export default function App() {
   );
 }
 
-// --- ESTILOS DEL MENÚ LATERAL ---
+// ESTILOS DEL MENÚ LATERAl
 const styles = StyleSheet.create({
   drawerOverlay: {
     flex: 1,
     flexDirection: 'row',
-    backgroundColor: 'rgba(0,0,0,0.5)', // Fondo oscuro semitransparente
+    backgroundColor: 'rgba(0,0,0,0.5)',
   },
   drawerCloseArea: {
-    flex: 1, // Ocupa el espacio izquierdo vacío
+    flex: 1, 
   },
   drawerContent: {
-    width: '75%', // Ocupa el 75% de la pantalla hacia la derecha
+    width: '75%', 
     backgroundColor: '#FFFFFF',
     height: '100%',
     padding: 25,

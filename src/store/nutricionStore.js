@@ -44,6 +44,13 @@ export const nutricionStore = create(
         vasosTomados: 0,
         ultimoRegistro: null,
       },
+
+      // Limpiar sesión al desloguearse
+      resetSession: () => set({
+        userProfile: { peso: '', altura: '', alergias: '', pocoTiempo: true },
+        agua: { vasosTomados: 0, ultimoRegistro: null },
+        savedRecipes: []
+      }),
       
       updateProfile: (newData) => set((state) => ({
         userProfile: { ...state.userProfile, ...newData }
