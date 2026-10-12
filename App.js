@@ -8,6 +8,7 @@ import { Home, Sparkles, User, Settings, X, LogOut, Moon, Edit, HelpCircle } fro
 
 import LoginScreen from './src/screens/LoginScreen';
 import RegisterScreen from './src/screens/RegisterScreen';
+import RegisterNutric from './src/screens/RegisterNutric';
 import AdminScreen from './src/screens/AdminScreen';
 
 
@@ -157,6 +158,7 @@ export default function App() {
       >
         <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen name="Registro" component={RegisterScreen} />
+        <Stack.Screen name="Nutric" component={RegisterNutric} />
         <Stack.Screen name="AdminDashboard" component={AdminScreen} />
         <Stack.Screen name="MainTabs" component={MainTabs} />
       </Stack.Navigator>

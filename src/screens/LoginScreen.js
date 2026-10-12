@@ -88,6 +88,12 @@ export default function LoginScreen({ navigation }) {
                 <Text style={styles.registerLink}>Regístrate aquí</Text>
               </TouchableOpacity>
             </View>
+            <View style={styles.registerContainer}>
+              <Text style={styles.registerText}>Forma parte de nuestro equipo: </Text>
+              <TouchableOpacity onPress={() => navigation.navigate('Nutric')}>
+                <Text style={styles.registerLink}>Regístrate aquí</Text>
+              </TouchableOpacity>
+            </View>
           </View>
 
         </View>
@@ -165,7 +171,7 @@ const styles = StyleSheet.create({
     color: '#2C3E50',
   },
   loginButton: {
-    backgroundColor: '#588157', // Tu verde base
+    backgroundColor: '#588157',
     paddingVertical: 16,
     borderRadius: 15,
     alignItems: 'center',

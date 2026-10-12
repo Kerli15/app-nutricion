@@ -4,25 +4,25 @@ import { User, Lock, Calendar, AtSign, ArrowLeft } from 'lucide-react-native';
 import { nutricionStore } from '../store/nutricionStore';
 
 export default function RegisterScreen({ navigation }) {
-  // Estados para capturar los datos del formulario
+  const [tipoUsuario, setTipoUsuario] = useState('estudiante')
+  
   const [nombre, setNombre] = useState('');
   const [apellido, setApellido] = useState('');
   const [edad, setEdad] = useState('');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   
-  // Estado para manejar los mensajes de error
   const [errores, setErrores] = useState({});
 
-  // Función para validar el formulario antes de registrar
+  
   const validarFormulario = () => {
     let nuevosErrores = {};
 
-    // Validar nombre y apellido
+    
     if (!nombre) nuevosErrores.nombre = 'El nombre es obligatorio';
     if (!apellido) nuevosErrores.apellido = 'El apellido es obligatorio';
 
-    // Validar edad (debe ser número y >= 18)
+    
     const edadNum = parseInt(edad);
     if (!edad) {
       nuevosErrores.edad = 'La edad es obligatoria';
@@ -30,14 +30,14 @@ export default function RegisterScreen({ navigation }) {
       nuevosErrores.edad = 'Debes ser mayor de 18 años';
     }
 
-    // Validar username (único simulado)
+    
     if (!username) {
       nuevosErrores.username = 'Crea un nombre de usuario';
     } else if (username.length < 4) {
       nuevosErrores.username = 'Debe tener al menos 4 letras';
     }
 
-    // Validar contraseña (8 a 15 caracteres)
+    
     if (!password) {
       nuevosErrores.password = 'La contraseña es obligatoria';
     } else if (password.length < 8 || password.length > 15) {
@@ -46,17 +46,17 @@ export default function RegisterScreen({ navigation }) {
 
     setErrores(nuevosErrores);
 
-    // Si no hay errores (objeto vacío), retornamos true
+    
     return Object.keys(nuevosErrores).length === 0;
   };
 
   const handleRegister = () => {
-    // Si la validación es exitosa, registramos al usuario
+    
     if (validarFormulario()) {
-      // Guardamos en el almacenamiento local global sin usar hooks
+      
       nutricionStore.getState().addRegisteredUser({ nombre, apellido, edad, username, password });
       
-      // Enviamos al usuario a la pantalla principal
+      
       navigation.replace('MainTabs', { screen: 'Perfil' });
     }
   };
@@ -79,7 +79,7 @@ export default function RegisterScreen({ navigation }) {
 
             <View style={styles.formContainer}>
               
-              {/* Campo Nombre */}
+              
               <View style={styles.inputWrapper}>
                 <User color="#A3B18A" size={20} style={styles.inputIcon} />
                 <TextInput 
@@ -89,7 +89,7 @@ export default function RegisterScreen({ navigation }) {
               </View>
               {errores.nombre && <Text style={styles.errorText}>{errores.nombre}</Text>}
 
-              {/* Campo Apellido */}
+              
               <View style={styles.inputWrapper}>
                 <User color="#A3B18A" size={20} style={styles.inputIcon} />
                 <TextInput 
@@ -99,7 +99,7 @@ export default function RegisterScreen({ navigation }) {
               </View>
               {errores.apellido && <Text style={styles.errorText}>{errores.apellido}</Text>}
 
-              {/* Campo Edad */}
+              
               <View style={styles.inputWrapper}>
                 <Calendar color="#A3B18A" size={20} style={styles.inputIcon} />
                 <TextInput 
@@ -110,7 +110,7 @@ export default function RegisterScreen({ navigation }) {
               </View>
               {errores.edad && <Text style={styles.errorText}>{errores.edad}</Text>}
 
-              {/* Campo Username */}
+              
               <View style={styles.inputWrapper}>
                 <AtSign color="#A3B18A" size={20} style={styles.inputIcon} />
                 <TextInput 
@@ -121,7 +121,7 @@ export default function RegisterScreen({ navigation }) {
               </View>
               {errores.username && <Text style={styles.errorText}>{errores.username}</Text>}
 
-              {/* Campo Contraseña */}
+              
               <View style={styles.inputWrapper}>
                 <Lock color="#A3B18A" size={20} style={styles.inputIcon} />
                 <TextInput 
